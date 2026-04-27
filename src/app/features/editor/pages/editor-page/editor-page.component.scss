@@ -1,0 +1,22 @@
+.page__header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.page__title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.page__subtitle {
+  margin: 0;
+  color: color-mix(in srgb, var(--app-fg) 70%, transparent);
+}
+
+.page__body {
+  display: grid;
+  gap: 12px;
+}
+

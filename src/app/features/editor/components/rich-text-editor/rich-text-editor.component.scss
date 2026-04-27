@@ -1,0 +1,445 @@
+.rte {
+  display: grid;
+  gap: 6px;
+}
+
+/* One card: toolbar strip + document area share border and background treatment */
+.rte__shell {
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--app-bg) 92%, var(--app-fg) 2%);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--app-fg) 4%, transparent),
+    0 1px 2px color-mix(in srgb, var(--app-fg) 6%, transparent);
+}
+
+.toolbar--compact,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 7px 10px 8px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--app-border);
+  /* Slight contrast so the control strip reads as the chrome above the page */
+  background: color-mix(in srgb, var(--app-fg) 4.5%, var(--app-bg) 96.5%);
+  row-gap: 6px;
+}
+
+.toolbar__select {
+  appearance: auto;
+  min-height: 32px;
+  max-width: 10.5rem;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--app-bg) 70%, transparent);
+  color: var(--app-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.toolbar__select:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar__group--right {
+  margin-left: auto;
+}
+
+.toolbar__hint {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--app-fg) 50%, transparent);
+  margin-right: 2px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.sep {
+  width: 1px;
+  height: 20px;
+  background: var(--app-border);
+  margin-inline: 2px;
+}
+
+.sep--loose {
+  height: 22px;
+  margin-inline: 4px 6px;
+  align-self: stretch;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--app-border);
+  background: color-mix(in srgb, var(--app-bg) 70%, transparent);
+  color: var(--app-fg);
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 55%, var(--app-border));
+  }
+
+  &[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+    border-color: color-mix(in srgb, var(--app-accent) 60%, var(--app-border));
+  }
+
+  &:active {
+    transform: translateY(0.5px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.toolbar--compact {
+  .btn {
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+.toolbar--compact .btn--icon {
+  padding: 4px 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.btn--icon {
+  padding: 8px;
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+}
+
+.toolbar--compact .btn--sm {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+
+.btn--sm {
+  padding: 7px 9px;
+  border-radius: 11px;
+}
+
+.btn--danger {
+  border-color: color-mix(in srgb, #ff4d5e 40%, var(--app-border));
+  background: color-mix(in srgb, #ff4d5e 10%, transparent);
+}
+
+.toggle,
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  background: color-mix(in srgb, var(--app-bg) 70%, transparent);
+}
+
+.toggle--disabled,
+.toggle:has(input:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.toggle input {
+  accent-color: var(--app-accent);
+}
+
+.range--inline {
+  padding: 2px 6px;
+  gap: 4px;
+}
+
+.range__label {
+  min-width: 2.25rem;
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--app-fg) 65%, transparent);
+}
+
+.range--inline input[type='range'] {
+  width: 100px;
+}
+
+.range input[type='range'] {
+  width: 160px;
+}
+
+.range__pct {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--app-fg) 80%, transparent);
+}
+
+.editor-scroll {
+  position: relative;
+  z-index: 1;
+  max-height: min(70vh, 720px);
+  overflow: auto;
+  border-radius: 0;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--app-bg) 90%, var(--app-fg) 3%);
+}
+
+.editor-wrap {
+  position: relative;
+  border-radius: 0;
+}
+
+/* Watermark sits behind the typing surface so it is actually visible. */
+.editor-watermark {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+  background-image: var(--wm-url, none);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(60%, 560px);
+  filter: grayscale(0.1);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.editor-watermark--on {
+  opacity: var(--wm-opacity, 1);
+}
+
+.editor-wrap.is-dragging::after {
+  content: 'Drop images to insert';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--app-accent) 55%, var(--app-border));
+  color: var(--app-fg);
+  pointer-events: none;
+  font-weight: 650;
+}
+
+.editor {
+  min-height: 280px;
+  padding: 12px 12px 40px;
+  border: 0;
+  border-radius: 0;
+  /* Page fill; shell + scroll provide the frame */
+  background: transparent;
+  color: var(--app-fg);
+  outline: none;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.editor :where(a[data-rte-link='true'], a) {
+  color: var(--app-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.editor :where(p, h1, h2, h3, ul, ol) {
+  margin: 0 0 10px;
+}
+
+.editor :where(ul, ol) {
+  padding-left: 20px;
+}
+
+.editor img[data-rte-image='true'] {
+  max-width: 100%;
+  min-width: 2px;
+  min-height: 2px;
+  height: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+}
+
+/* Image alignment classes (required: top/left/right/bottom) */
+.editor img.rte-img--top {
+  display: inline-block;
+  vertical-align: text-top;
+}
+
+.editor img.rte-img--bottom {
+  display: inline-block;
+  vertical-align: text-bottom;
+}
+
+.editor img.rte-img--left {
+  float: left;
+  margin: 6px 12px 8px 0;
+  max-width: min(55%, 520px);
+}
+
+.editor img.rte-img--right {
+  float: right;
+  margin: 6px 0 8px 12px;
+  max-width: min(55%, 520px);
+}
+
+.editor :is(.rte-data-table, table[data-rte-table='true']) {
+  display: table;
+  /* Fill the editor up to 40rem; do not force wider than the typing column */
+  width: 100%;
+  max-width: min(100%, 40rem) !important;
+  margin: 10px auto !important;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--app-fg);
+  background: color-mix(in srgb, var(--app-bg) 88%, var(--app-fg) 8%) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-border) 70%, var(--app-fg) 18%);
+  border-radius: 6px;
+  empty-cells: show;
+  overflow: auto;
+  visibility: visible;
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+.editor :is(.rte-data-table, table[data-rte-table='true']) :where(td, th) {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, var(--app-fg) 22%) !important;
+  padding: 8px 10px 8px 8px;
+  vertical-align: top;
+  min-width: 32px;
+  min-height: 2.25em;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--app-bg) 75%, var(--app-fg) 6%) !important;
+  color: inherit;
+}
+
+/* Column resize: block div, full cell height, above text for hit-testing */
+.editor .rte-col-grip {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 9px;
+  min-height: 1.5em;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--app-accent) 28%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--app-accent) 45%, transparent);
+  cursor: col-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.editor .rte-col-grip:hover,
+.editor .rte-col-grip:focus-visible {
+  background: color-mix(in srgb, var(--app-accent) 50%, transparent);
+  outline: none;
+}
+
+.editor :is(.rte-data-table, table[data-rte-table='true']) td:focus,
+.editor :is(.rte-data-table, table[data-rte-table='true']) th:focus {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+.resize-overlay {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 55%, transparent);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.handle {
+  pointer-events: auto;
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--app-accent);
+  border: 2px solid color-mix(in srgb, var(--app-bg) 70%, transparent);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+
+.handle--nw {
+  top: -7px;
+  left: -7px;
+  cursor: nwse-resize;
+}
+.handle--ne {
+  top: -7px;
+  right: -7px;
+  cursor: nesw-resize;
+}
+.handle--sw {
+  bottom: -7px;
+  left: -7px;
+  cursor: nesw-resize;
+}
+.handle--se {
+  bottom: -7px;
+  right: -7px;
+  cursor: nwse-resize;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: color-mix(in srgb, var(--app-fg) 70%, transparent);
+  font-size: 12px;
+  padding: 0 2px;
+}
+
+.meta--error {
+  color: color-mix(in srgb, #ff4d5e 90%, transparent);
+}
+
